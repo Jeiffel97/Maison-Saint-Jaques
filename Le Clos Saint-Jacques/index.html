@@ -1,0 +1,751 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Clos Saint-Jacques — Restaurant Gastronomique</title>
+<meta name="description" content="Le Clos Saint-Jacques — Restaurant gastronomique au cœur de la nature. Cuisine du terroir raffinée, produits locaux et saison. Réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo"><em>Le Clos</em> Saint-Jacques</a>
+        <ul class="nav-links">
+            <li><a href="#histoire">L'histoire</a></li>
+            <li><a href="#carte">La carte</a></li>
+            <li><a href="#nos-plats">Nos plats phares</a></li>
+            <li><a href="#ambiance">Ambiance</a></li>
+            <li><a href="#contact">Horaires</a></li>
+        </ul>
+        <a href="#reservation" class="btn btn-nav">Réserver une table</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+        <ul>
+            <li><a href="#histoire" onclick="closeMobileNav()">L'histoire</a></li>
+            <li><a href="#carte" onclick="closeMobileNav()">La carte</a></li>
+            <li><a href="#nos-plats" onclick="closeMobileNav()">Nos plats phares</a></li>
+            <li><a href="#ambiance" onclick="closeMobileNav()">Ambiance</a></li>
+            <li><a href="#avis" onclick="closeMobileNav()">Avis</a></li>
+            <li><a href="#contact" onclick="closeMobileNav()">Horaires</a></li>
+            <li><a href="#reservation" class="btn btn-fill" onclick="closeMobileNav()">Réserver une table</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85" alt="Restaurant Le Clos Saint-Jacques" loading="eager">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content container">
+        <span class="eyebrow">Restaurant gastronomique — Depuis 2011</span>
+        <h1>La nature dans<br><em>chaque assiette.</em></h1>
+        <p class="hero-sub">Une cuisine du vivant, enracinée dans les saisons. Produits du maraîcher voisin, herbes sauvages et gibier de la forêt — servis dans un cadre naturel apaisé.</p>
+        <div class="hero-btns">
+            <a href="#reservation" class="btn btn-fill">Réserver une table</a>
+            <a href="#carte" class="btn">Découvrir la carte</a>
+        </div>
+    </div>
+    <div class="hero-scroll">↓</div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <div class="histoire-grid">
+            <div class="histoire-img">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=80" alt="Chef au travail">
+                <div class="histoire-since">
+                    <span class="since-num">2011</span>
+                    <span class="since-label">Fondé en</span>
+                </div>
+            </div>
+            <div class="histoire-text">
+                <span class="eyebrow">L'histoire du chef</span>
+                <h2>Une cuisine <em>du vivant</em></h2>
+                <p>Raphaël Morin a tout quitté en 2011 — une étoile, un palace parisien, l'agitation — pour s'installer au bord d'un ruisseau, dans une ancienne ferme en pierre. Il voulait cuisiner autrement.</p>
+                <p>Ici, les menus changent chaque semaine selon ce que lui apporte Jean-Claude, maraîcher à 800 mètres. La carte est courte. Volontairement. Pas de superflu, seulement ce qui est juste, à point, en saison.</p>
+                <p>Quinze ans plus tard, Le Clos est devenu un lieu de pèlerinage pour ceux qui cherchent une cuisine vraie, loin des modes et du bruit.</p>
+                <div class="histoire-chiffres">
+                    <div class="chiffre">
+                        <span class="chiffre-num">15</span>
+                        <span class="chiffre-label">Couverts par service</span>
+                    </div>
+                    <div class="chiffre-sep"></div>
+                    <div class="chiffre">
+                        <span class="chiffre-num">92%</span>
+                        <span class="chiffre-label">Produits locaux</span>
+                    </div>
+                    <div class="chiffre-sep"></div>
+                    <div class="chiffre">
+                        <span class="chiffre-num">4.9</span>
+                        <span class="chiffre-label">Note Google</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LA CARTE — Menu livre -->
+<section id="carte">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <div class="carte-header">
+            <span class="eyebrow">Printemps — Été 2026</span>
+            <h2>Notre <em>carte</em></h2>
+            <p class="section-sub">Produits de saison, fournisseurs locaux. La carte évolue chaque semaine selon les arrivages.</p>
+        </div>
+
+        <!-- Couverture du menu -->
+        <div class="menu-cover" id="menuCover" onclick="openMenu()">
+          <div class="menu-cover-ornement">❧</div>
+          <div class="menu-cover-title"><em>Le Clos</em><br>Saint-Jacques</div>
+          <div class="menu-cover-sub">Restaurant gastronomique</div>
+          <div class="menu-cover-sub" style="letter-spacing:.1em; margin-top:4px; opacity:.4;">— Printemps · Été 2026 —</div>
+          <div class="menu-cover-cta">Ouvrir la carte →</div>
+        </div>
+
+        <!-- Livre ouvert -->
+        <div class="menu-book" id="menuBook">
+
+            <!-- PAGE 1 : Entrées froides / Entrées chaudes -->
+            <div class="menu-spread active" id="spread1">
+                <div class="menu-page menu-page-left">
+                    <div class="menu-page-title">Entrées froides</div>
+                    <div class="menu-page-sub">Produits crus &amp; marinades</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Tartare de betteraves rôties <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Fromage blanc fumé, pickles d'oignon rouge, huile de noisette du Périgord</div>
+                        </div>
+                        <div class="menu-item-prix">14 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Carpaccio de truite fumée <span class="menu-tag">Saison</span></div>
+                            <div class="menu-item-desc">Crème citronnée, câpres, radis breakfast, aneth sauvage</div>
+                        </div>
+                        <div class="menu-item-prix">17 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Velouté glacé de courgette</div>
+                            <div class="menu-item-desc">Fleur de courgette farcie, huile à la verveine, amandes torréfiées</div>
+                        </div>
+                        <div class="menu-item-prix">13 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Salade de chèvre chaud <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Mesclun sauvage, noix fraîches, figues pochées, miel de châtaignier</div>
+                        </div>
+                        <div class="menu-item-prix">15 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Foie gras mi-cuit maison <span class="menu-tag">Signature</span></div>
+                            <div class="menu-item-desc">Gelée de Sauternes, brioche toastée, compote de griotte</div>
+                        </div>
+                        <div class="menu-item-prix">22 €</div>
+                    </div>
+                </div>
+
+                <div class="menu-page menu-page-right">
+                    <div class="menu-page-title">Entrées chaudes</div>
+                    <div class="menu-page-sub">Cuissons douces &amp; textures</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Œuf parfait du maraîcher <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Cuisson 63°, champignons de forêt sautés, bouillon de parmesan</div>
+                        </div>
+                        <div class="menu-item-prix">14 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Ravioles de homard breton</div>
+                            <div class="menu-item-desc">Beurre de corail, bisque réduite, estragon frais</div>
+                        </div>
+                        <div class="menu-item-prix">24 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Cromesquis de jambon ibérique</div>
+                            <div class="menu-item-desc">Gazpacho vert, chips d'artichaut, purée de poivron doux</div>
+                        </div>
+                        <div class="menu-item-prix">16 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Asperges vertes en deux cuissons <span class="menu-tag">Saison</span></div>
+                            <div class="menu-item-desc">Sauce mousseline aux herbes, œuf mollet, parmesan vieux</div>
+                        </div>
+                        <div class="menu-item-prix">18 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Soupe de tomates anciennes <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Pistou de basilic, burrata crémeuse, croûtons à l'huile d'olive</div>
+                        </div>
+                        <div class="menu-item-prix">13 €</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2 : Poissons / Viandes -->
+            <div class="menu-spread" id="spread2">
+                <div class="menu-page menu-page-left">
+                    <div class="menu-page-title">Poissons &amp; Crustacés</div>
+                    <div class="menu-page-sub">Pêche responsable, criée locale</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Filet de bar en croûte de sel</div>
+                            <div class="menu-item-desc">Fenouil confit, huile vierge de citron, beurre blanc à l'estragon</div>
+                        </div>
+                        <div class="menu-item-prix">36 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Lieu jaune de ligne, sauce vierge</div>
+                            <div class="menu-item-desc">Cocos de Paimpol, tomates cerises confites, basilic pourpre</div>
+                        </div>
+                        <div class="menu-item-prix">32 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Saint-Jacques poêlées <span class="menu-tag">Signature</span></div>
+                            <div class="menu-item-desc">Risotto à l'encre, purée de céleri rave, noisettes caramélisées</div>
+                        </div>
+                        <div class="menu-item-prix">42 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Saumon mariné 48h</div>
+                            <div class="menu-item-desc">Légumes croquants de saison, émulsion de wasabi doux, sésame noir</div>
+                        </div>
+                        <div class="menu-item-prix">29 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Truite de rivière braisée <span class="menu-tag">Local</span></div>
+                            <div class="menu-item-desc">Petits pois à la française, lard de Colonata, jus réduit au vin blanc</div>
+                        </div>
+                        <div class="menu-item-prix">28 €</div>
+                    </div>
+                </div>
+
+                <div class="menu-page menu-page-right">
+                    <div class="menu-page-title">Viandes &amp; Gibier</div>
+                    <div class="menu-page-sub">Éleveurs locaux &amp; forêt voisine</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Ris de veau doré au beurre <span class="menu-tag">Signature</span></div>
+                            <div class="menu-item-desc">Morilles à la crème, asperges blanches, jus de veau aux herbes</div>
+                        </div>
+                        <div class="menu-item-prix">46 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Filet de bœuf Limousin</div>
+                            <div class="menu-item-desc">Gratin dauphinois, sauce au poivre vert, haricots verts du jardin</div>
+                        </div>
+                        <div class="menu-item-prix">48 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Suprême de pintade fermière</div>
+                            <div class="menu-item-desc">Gnocchi de pommes de terre, champignons de Paris, fond de volaille</div>
+                        </div>
+                        <div class="menu-item-prix">34 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Côte d'agneau de lait <span class="menu-tag">Saison</span></div>
+                            <div class="menu-item-desc">Tian de légumes provençaux, jus d'herbes, purée d'ail doux</div>
+                        </div>
+                        <div class="menu-item-prix">40 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Canard sauvage rôti</div>
+                            <div class="menu-item-desc">Lentilles du Puy, betteraves glacées, sauce aux cerises noires</div>
+                        </div>
+                        <div class="menu-item-prix">38 €</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3 : Fromages / Desserts -->
+            <div class="menu-spread" id="spread3">
+                <div class="menu-page menu-page-left">
+                    <div class="menu-page-title">Plateau de fromages</div>
+                    <div class="menu-page-sub">Affineur Michel Jobert, Charolles</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Sélection du chariot <span class="menu-tag menu-tag-v">3 fromages</span></div>
+                            <div class="menu-item-desc">Selon arrivages — confiture de figue, pain aux noix, miel toutes fleurs</div>
+                        </div>
+                        <div class="menu-item-prix">16 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Sélection affinée <span class="menu-tag menu-tag-v">5 fromages</span></div>
+                            <div class="menu-item-desc">Époisses, Comté 24 mois, Crottin de Chavignol, Fourme d'Ambert, Brie fermier</div>
+                        </div>
+                        <div class="menu-item-prix">22 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Burrata de bufflonne fraîche <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Tomates du jardin, fleur de sel, basilic pourpre, huile d'olive verte</div>
+                        </div>
+                        <div class="menu-item-prix">14 €</div>
+                    </div>
+
+                    <div class="menu-page-title" style="margin-top:20px;">La cave</div>
+                    <div class="menu-page-sub">Vins nature &amp; biodynamiques</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Verre de vin naturel sélectionné</div>
+                            <div class="menu-item-desc">Accord suggéré par le chef selon le plat</div>
+                        </div>
+                        <div class="menu-item-prix">9 €</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Accord mets &amp; vins — 4 verres</div>
+                            <div class="menu-item-desc">Sélection du sommelier sur l'ensemble du repas</div>
+                        </div>
+                        <div class="menu-item-prix">36 €</div>
+                    </div>
+                </div>
+
+                <div class="menu-page menu-page-right">
+                    <div class="menu-page-title">Desserts</div>
+                    <div class="menu-page-sub">Pâtisserie maison, fruits du verger</div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Soufflé au Grand Marnier <span class="menu-tag">Signature</span></div>
+                            <div class="menu-item-desc">Crème anglaise à la vanille Bourbon, tuile dorée — à commander en début de repas</div>
+                        </div>
+                        <div class="menu-item-prix">16 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Tarte Tatin à la pomme reinette</div>
+                            <div class="menu-item-desc">Caramel beurre salé, crème fraîche épaisse de ferme, noix de pécan</div>
+                        </div>
+                        <div class="menu-item-prix">12 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Mousse au chocolat Manjari <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Sorbet cacao intense, tuile croustillante, framboises fraîches</div>
+                        </div>
+                        <div class="menu-item-prix">13 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Panna cotta au lait de chèvre <span class="menu-tag menu-tag-v">V</span></div>
+                            <div class="menu-item-desc">Coulis de fruits rouges du jardin, pistaches torréfiées, menthe fraîche</div>
+                        </div>
+                        <div class="menu-item-prix">11 €</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-left">
+                            <div class="menu-item-name">Assiette de mignardises</div>
+                            <div class="menu-item-desc">Financiers, pâtes de fruit maison, chocolats de la Maison Bernachon</div>
+                        </div>
+                        <div class="menu-item-prix">8 €</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="menu-nav">
+                <button class="menu-nav-btn" id="menuPrev" onclick="menuPage(-1)" disabled>← Précédent</button>
+                <span class="menu-page-indicator" id="menuIndicator">1 / 3</span>
+                <button class="menu-nav-btn" id="menuNext" onclick="menuPage(1)">Suivant →</button>
+                <button class="menu-close-btn" onclick="closeMenu()">Fermer la carte ✕</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOS PLATS -->
+<section id="nos-plats">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <div class="carte-header">
+            <span class="eyebrow">Printemps · Été 2026</span>
+            <h2>Nos plats <em>phares</em></h2>
+            <p class="section-sub">Quatre créations signature, au cœur de notre identité.</p>
+        </div>
+        <main class="plats-wrapper" id="platsWrapper">
+
+            <div class="plat-slide" data-cat="Entrées froides">
+                <img src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=800&q=80" alt="Tartare de betteraves rôties">
+                <div class="plat-info">
+                    <span class="plat-cat">Entrées froides</span>
+                    <p class="plat-nom">Tartare de betteraves rôties</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Entrées froides">
+                <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&q=80" alt="Foie gras mi-cuit maison">
+                <div class="plat-info">
+                    <span class="plat-cat">Entrées froides</span>
+                    <p class="plat-nom">Foie gras mi-cuit maison</p>
+                </div>
+            </div>
+
+            <div class="plat-slide" data-cat="Entrées chaudes">
+                <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&q=80" alt="Œuf parfait du maraîcher">
+                <div class="plat-info">
+                    <span class="plat-cat">Entrées chaudes</span>
+                    <p class="plat-nom">Œuf parfait du maraîcher</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Entrées chaudes">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&q=80" alt="Ravioles de homard breton">
+                <div class="plat-info">
+                    <span class="plat-cat">Entrées chaudes</span>
+                    <p class="plat-nom">Ravioles de homard breton</p>
+                </div>
+            </div>
+
+            <div class="plat-slide" data-cat="Poissons &amp; Crustacés">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80" alt="Filet de bar en croûte de sel">
+                <div class="plat-info">
+                    <span class="plat-cat">Poissons &amp; Crustacés</span>
+                    <p class="plat-nom">Filet de bar en croûte de sel</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Poissons &amp; Crustacés">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=800&q=80" alt="Saint-Jacques poêlées">
+                <div class="plat-info">
+                    <span class="plat-cat">Poissons &amp; Crustacés</span>
+                    <p class="plat-nom">Saint-Jacques poêlées</p>
+                </div>
+            </div>
+
+            <div class="plat-slide" data-cat="Viandes &amp; Gibier">
+                <img src="https://images.unsplash.com/photo-1529694157872-4e0c0f3b238b?w=800&q=80" alt="Filet de bœuf Limousin">
+                <div class="plat-info">
+                    <span class="plat-cat">Viandes &amp; Gibier</span>
+                    <p class="plat-nom">Filet de bœuf Limousin</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Viandes &amp; Gibier">
+                <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80" alt="Ris de veau doré au beurre">
+                <div class="plat-info">
+                    <span class="plat-cat">Viandes &amp; Gibier</span>
+                    <p class="plat-nom">Ris de veau doré au beurre</p>
+                </div>
+            </div>
+
+            <div class="plat-slide" data-cat="Plateau de fromages">
+                <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&q=80" alt="Sélection du chariot — 5 fromages">
+                <div class="plat-info">
+                    <span class="plat-cat">Plateau de fromages</span>
+                    <p class="plat-nom">Sélection du chariot — 5 fromages</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Plateau de fromages">
+                <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=800&q=80" alt="Burrata de bufflonne fraîche">
+                <div class="plat-info">
+                    <span class="plat-cat">Plateau de fromages</span>
+                    <p class="plat-nom">Burrata de bufflonne fraîche</p>
+                </div>
+            </div>
+
+            <div class="plat-slide" data-cat="Desserts">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80" alt="Soufflé au Grand Marnier">
+                <div class="plat-info">
+                    <span class="plat-cat">Desserts</span>
+                    <p class="plat-nom">Soufflé au Grand Marnier</p>
+                </div>
+            </div>
+            <div class="plat-slide" data-cat="Desserts">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80" alt="Mousse au chocolat Manjari">
+                <div class="plat-info">
+                    <span class="plat-cat">Desserts</span>
+                    <p class="plat-nom">Mousse au chocolat Manjari</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</section>
+
+<!-- AMBIANCE -->
+<section id="ambiance">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <span class="eyebrow">Cadre &amp; atmosphère</span>
+        <h2>L'<em>ambiance</em> du Clos</h2>
+
+        <!-- Carousel circulaire — mobile uniquement -->
+        <div class="ambiance-carousel">
+            <div class="ambiance-c-scene" id="ambianceScene">
+                <div class="ambiance-c-card"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80" alt="Brigade en cuisine"></div>
+                <div class="ambiance-c-card"><img src="ambiance-1.png" alt="Ambiance du Clos"></div>
+                <div class="ambiance-c-card"><img src="ambiance-2.png" alt="Ambiance du Clos"></div>
+                <div class="ambiance-c-card"><img src="ambiance-3.png" alt="Ambiance du Clos"></div>
+                <div class="ambiance-c-card"><img src="ambiance-4.png" alt="Ambiance du Clos"></div>
+            </div>
+        </div>
+
+        <div class="ambiance-grid">
+            <div class="ambiance-card ambiance-large">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Salle du restaurant" style="aspect-ratio:4/5;">
+            </div>
+            <div class="ambiance-col">
+                <div class="ambiance-card">
+                    <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=700&q=80" alt="Terrasse en nature">
+                </div>
+                <div class="ambiance-card">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?w=700&q=80" alt="Dressage de table">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RÉSERVATION -->
+<section id="reservation">
+    <div class="reservation-bg">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1600&q=80" alt="Forêt en arrière-plan">
+        <div class="reservation-overlay"></div>
+    </div>
+    <div class="container">
+        <div class="reservation-content">
+            <div class="reservation-text">
+                <span class="eyebrow">Table en forêt</span>
+                <h2>Réserver <em>une table</em></h2>
+                <p>Le Clos accueille 15 couverts par service. Les réservations sont indispensables, de préférence 3 à 7 jours à l'avance. Nous vous confirmons par retour sous 24h.</p>
+                <div class="reservation-infos">
+                    <div class="ri">🍽 <span>Déjeuner</span> — 12h30 · 13h00</div>
+                    <div class="ri">🕯 <span>Dîner</span> — 19h30 · 20h00</div>
+                    <div class="ri">📞 <span>Téléphone</span> — +33 (0)3 86 24 11 76</div>
+                    <div class="ri">✉ <span>Email</span> — table@leclos-saintjacques.fr</div>
+                </div>
+            </div>
+            <form class="reservation-form" onsubmit="return handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" placeholder="Votre prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" placeholder="Votre nom" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" placeholder="+33 6 ·· ·· ·· ··" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="votre@email.fr" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date souhaitée</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Service</label>
+                        <select required>
+                            <option value="" disabled selected>Choisir</option>
+                            <option>Déjeuner — 12h30</option>
+                            <option>Déjeuner — 13h00</option>
+                            <option>Dîner — 19h30</option>
+                            <option>Dîner — 20h00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre de couverts</label>
+                        <select required>
+                            <option value="" disabled selected>Combien ?</option>
+                            <option>1 personne</option>
+                            <option>2 personnes</option>
+                            <option>3 personnes</option>
+                            <option>4 personnes</option>
+                            <option>5 personnes</option>
+                            <option>6 personnes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Occasion</label>
+                        <select>
+                            <option value="">Aucune en particulier</option>
+                            <option>Anniversaire</option>
+                            <option>Table d'affaires</option>
+                            <option>Romantique</option>
+                            <option>Célébration familiale</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Allergies ou demandes spéciales</label>
+                    <textarea rows="2" placeholder="Régime végétarien, allergie aux fruits à coque…"></textarea>
+                </div>
+                <button type="submit" class="btn btn-fill btn-full">Envoyer la demande</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <span class="eyebrow">Ce que disent nos hôtes</span>
+        <h2>Ils ont <em>dîné</em> au Clos</h2>
+        <div class="avis-grid">
+            <div class="avis-card">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Une expérience hors du temps. On sent que chaque plat a une histoire, un territoire. La truite de rivière était absolument renversante. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">MF</div>
+                    <div>
+                        <div class="avis-name">Marie F.</div>
+                        <div class="avis-role">Google · Table de fête en famille</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card avis-featured">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« Le Clos, c'est ce que la gastronomie devrait être partout. Intime, sincère, végétaux en vedette. Le risotto à l'encre et les Saint-Jacques sont à tomber. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">PL</div>
+                    <div>
+                        <div class="avis-name">Pierre L.</div>
+                        <div class="avis-role">TripAdvisor · Dîner romantique</div>
+                    </div>
+                </div>
+            </div>
+            <div class="avis-card">
+                <div class="avis-stars">★★★★★</div>
+                <p class="avis-text">« La salle, le silence autour, l'assiette — tout est cohérent. On revient pour la troisième fois et la magie est intacte. Bravo au chef. »</p>
+                <div class="avis-author">
+                    <div class="avis-avatar">CB</div>
+                    <div>
+                        <div class="avis-name">Claire B.</div>
+                        <div class="avis-role">Google · Cliente fidèle depuis 2019</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT & HORAIRES -->
+<section id="contact">
+    <div class="prlx-bg"></div>
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <span class="eyebrow">Informations pratiques</span>
+                <h2>Nous <em>trouver</em></h2>
+                <div class="horaires">
+                    <div class="horaire-row">
+                        <span>Lundi</span>
+                        <span class="ferme">Fermé</span>
+                    </div>
+                    <div class="horaire-row">
+                        <span>Mardi</span>
+                        <span class="ferme">Fermé</span>
+                    </div>
+                    <div class="horaire-row">
+                        <span>Mercredi — Jeudi</span>
+                        <span class="horaire-time">12h30 · 19h30</span>
+                    </div>
+                    <div class="horaire-row">
+                        <span>Vendredi — Samedi</span>
+                        <span class="horaire-time">12h30 · 20h00</span>
+                    </div>
+                    <div class="horaire-row">
+                        <span>Dimanche</span>
+                        <span class="horaire-time">12h30 · 14h30</span>
+                    </div>
+                </div>
+                <div class="contact-infos">
+                    <div class="ci">📍 <span>Le Clos — 3 chemin du Moulin, 71570 La Chapelle-de-Guinchay</span></div>
+                    <div class="ci">📞 <span>+33 (0)3 86 24 11 76</span></div>
+                    <div class="ci">✉ <span>table@leclos-saintjacques.fr</span></div>
+                </div>
+            </div>
+            <div id="mapLeaflet" aria-label="Carte — Le Clos Saint-Jacques"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--ac);">Le Clos Saint-Jacques</span>
+            <p class="footer-sub">Restaurant gastronomique — Cuisine du vivant</p>
+            <div class="footer-links">
+                <a href="#histoire">L'histoire</a>
+                <a href="#carte">La carte</a>
+                <a href="#reservation">Réservation</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-copy">© 2026 Le Clos Saint-Jacques — Tous droits réservés · Mentions légales</p>
+            <p class="footer-copy" style="margin-top:6px; opacity:.4;">Site créé par <a href="https://syblabs.fr" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">syblabs.fr</a></p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

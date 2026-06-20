@@ -1,0 +1,77 @@
+/* ══════════════════════════════
+   NOS PLATS — styles dédiés
+══════════════════════════════ */
+
+/* Hero page */
+.plats-hero {
+    padding: 140px 40px 60px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(8,14,9,.88), rgba(8,14,9,.88)),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400&q=80') center/cover fixed;
+}
+.plats-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--tx);
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+.plats-hero h1 em { font-style: italic; color: var(--ac); }
+.plats-hero p {
+    font-size: .88rem;
+    color: var(--tx2);
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Wrapper slides (structure brute avant carousel) */
+.plats-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+}
+
+/* Chaque slide */
+.plat-slide {
+    position: relative;
+    overflow: hidden;
+}
+.plat-slide img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+}
+
+/* Légende */
+.plat-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px 20px 20px;
+    background: linear-gradient(to top, rgba(8,14,9,.92) 0%, transparent 100%);
+}
+.plat-cat {
+    display: block;
+    font-size: .55rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ac);
+    margin-bottom: 4px;
+}
+.plat-nom {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--tx);
+    line-height: 1.3;
+}
+
+/* ══ MOBILE ══ */
+@media (max-width: 768px) {
+    .plats-hero { padding: 120px 20px 48px; }
+    .plat-slide img { aspect-ratio: 3/4; }
+}

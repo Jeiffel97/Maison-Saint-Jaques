@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos Plats — Le Clos Saint-Jacques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nos-plats.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><em>Le Clos</em> Saint-Jacques</a>
+        <ul class="nav-links">
+            <li><a href="index.html#histoire">L'histoire</a></li>
+            <li><a href="index.html#carte">La carte</a></li>
+            <li><a href="nos-plats.html" style="color:var(--ac)">Nos plats</a></li>
+            <li><a href="index.html#ambiance">Ambiance</a></li>
+            <li><a href="index.html#contact">Horaires</a></li>
+        </ul>
+        <a href="index.html#reservation" class="btn btn-nav">Réserver une table</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+        <ul>
+            <li><a href="index.html#histoire" onclick="closeMobileNav()">L'histoire</a></li>
+            <li><a href="index.html#carte" onclick="closeMobileNav()">La carte</a></li>
+            <li><a href="nos-plats.html" onclick="closeMobileNav()" style="color:var(--ac)">Nos plats</a></li>
+            <li><a href="index.html#ambiance" onclick="closeMobileNav()">Ambiance</a></li>
+            <li><a href="index.html#contact" onclick="closeMobileNav()">Horaires</a></li>
+            <li><a href="index.html#reservation" class="btn btn-fill" onclick="closeMobileNav()">Réserver une table</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="plats-hero">
+    <span class="eyebrow">Printemps · Été 2026</span>
+    <h1>Nos <em>plats</em></h1>
+    <p>Une sélection de nos créations, au fil des saisons et des arrivages.</p>
+</div>
+
+<!-- SLIDES — 2 photos par catégorie -->
+<main class="plats-wrapper" id="platsWrapper">
+
+    <!-- Entrées froides -->
+    <div class="plat-slide" data-cat="Entrées froides">
+        <img src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=800&q=80" alt="Tartare de betteraves rôties">
+        <div class="plat-info">
+            <span class="plat-cat">Entrées froides</span>
+            <p class="plat-nom">Tartare de betteraves rôties</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Entrées froides">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&q=80" alt="Foie gras mi-cuit maison">
+        <div class="plat-info">
+            <span class="plat-cat">Entrées froides</span>
+            <p class="plat-nom">Foie gras mi-cuit maison</p>
+        </div>
+    </div>
+
+    <!-- Entrées chaudes -->
+    <div class="plat-slide" data-cat="Entrées chaudes">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99eb4b0b5?w=800&q=80" alt="Œuf parfait du maraîcher">
+        <div class="plat-info">
+            <span class="plat-cat">Entrées chaudes</span>
+            <p class="plat-nom">Œuf parfait du maraîcher</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Entrées chaudes">
+        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&q=80" alt="Ravioles de homard breton">
+        <div class="plat-info">
+            <span class="plat-cat">Entrées chaudes</span>
+            <p class="plat-nom">Ravioles de homard breton</p>
+        </div>
+    </div>
+
+    <!-- Poissons & Crustacés -->
+    <div class="plat-slide" data-cat="Poissons &amp; Crustacés">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80" alt="Filet de bar en croûte de sel">
+        <div class="plat-info">
+            <span class="plat-cat">Poissons &amp; Crustacés</span>
+            <p class="plat-nom">Filet de bar en croûte de sel</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Poissons &amp; Crustacés">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=800&q=80" alt="Saint-Jacques poêlées">
+        <div class="plat-info">
+            <span class="plat-cat">Poissons &amp; Crustacés</span>
+            <p class="plat-nom">Saint-Jacques poêlées</p>
+        </div>
+    </div>
+
+    <!-- Viandes & Gibier -->
+    <div class="plat-slide" data-cat="Viandes &amp; Gibier">
+        <img src="https://images.unsplash.com/photo-1544025162-d76538485861?w=800&q=80" alt="Filet de bœuf Limousin">
+        <div class="plat-info">
+            <span class="plat-cat">Viandes &amp; Gibier</span>
+            <p class="plat-nom">Filet de bœuf Limousin</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Viandes &amp; Gibier">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80" alt="Ris de veau doré au beurre">
+        <div class="plat-info">
+            <span class="plat-cat">Viandes &amp; Gibier</span>
+            <p class="plat-nom">Ris de veau doré au beurre</p>
+        </div>
+    </div>
+
+    <!-- Plateau de fromages -->
+    <div class="plat-slide" data-cat="Plateau de fromages">
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&q=80" alt="Sélection du chariot — 5 fromages">
+        <div class="plat-info">
+            <span class="plat-cat">Plateau de fromages</span>
+            <p class="plat-nom">Sélection du chariot — 5 fromages</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Plateau de fromages">
+        <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=800&q=80" alt="Burrata de bufflonne fraîche">
+        <div class="plat-info">
+            <span class="plat-cat">Plateau de fromages</span>
+            <p class="plat-nom">Burrata de bufflonne fraîche</p>
+        </div>
+    </div>
+
+    <!-- Desserts -->
+    <div class="plat-slide" data-cat="Desserts">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80" alt="Soufflé au Grand Marnier">
+        <div class="plat-info">
+            <span class="plat-cat">Desserts</span>
+            <p class="plat-nom">Soufflé au Grand Marnier</p>
+        </div>
+    </div>
+    <div class="plat-slide" data-cat="Desserts">
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80" alt="Mousse au chocolat Manjari">
+        <div class="plat-info">
+            <span class="plat-cat">Desserts</span>
+            <p class="plat-nom">Mousse au chocolat Manjari</p>
+        </div>
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
